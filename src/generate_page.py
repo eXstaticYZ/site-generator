@@ -1,10 +1,10 @@
 import os
 
-from extract_title import extract_title
+from gencontent import extract_title
 from markdown_blocks import markdown_to_html_node
 
 
-def generate_page(from_path, template_path, dest_path):
+def generate_page(from_path, template_path, dest_path, basepath="/"):
     """
     Generates an HTML page from a markdown file and a template.
 
@@ -12,6 +12,7 @@ def generate_page(from_path, template_path, dest_path):
         from_path (str): Path to the markdown file
         template_path (str): Path to the HTML template file
         dest_path (str): Path where the generated HTML file should be saved
+        basepath (str): Base path for the site (default: "/")
 
     Raises:
         FileNotFoundError: If the input files don't exist
@@ -35,6 +36,10 @@ def generate_page(from_path, template_path, dest_path):
     # Replace placeholders in the template
     final_html = template_content.replace("{{ Title }}", title)
     final_html = final_html.replace("{{ Content }}", html_content)
+
+    # Replace href="/ and src="/ with the basepath
+    final_html = final_html.replace('href="/', f'href="{basepath}')
+    final_html = final_html.replace('src="/', f'src="{basepath}')
 
     # Create the destination directory if it doesn't exist
     dest_directory = os.path.dirname(dest_path)
