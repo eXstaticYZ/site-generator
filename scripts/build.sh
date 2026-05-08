@@ -12,4 +12,4 @@ echo "Running: PYTHONPATH=src python3 src/main.py \"/${REPO_NAME}/\""
 # Run the main.py script with the repository name as basepath
 PYTHONPATH=src python3 src/main.py "/${REPO_NAME}/"
 
-echo "Build complete! The site has been generated in the 'public' directory."
+echo "Build complete! The site has been generated in the 'docs' directory."
